@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="topline">Small-batch crafted • Big, bold Indian flavour</div>
-<header class="nav"><a class="brand" href="#">KAARAM & CO.<small>THE ART OF AUTHENTIC PICKLES</small></a><nav class="links"><a href="#story">Our story</a><a href="#products">The collection</a><a href="#craft">Our craft</a></nav><div class="navright"><button class="sound" id="soundBtn" aria-label="Toggle ambient sound">♫ SOUND OFF</button><a class="cart" href="#products">BAG <span class="cart-count" id="count">0</span></a></div></header>
+<header class="nav"><a class="brand" href="#">KAARAM & CO.<small>THE ART OF AUTHENTIC PICKLES</small></a><nav class="links"><a href="#story">Our story</a><a href="#products">The collection</a><a href="#craft">Our craft</a></nav><div class="navright"><a class="cart" href="#products">BAG <span class="cart-count" id="count">0</span></a></div></header>
 <main>
 <section class="hero"><video class="hero-video" id="pickleFilm" autoplay muted loop playsinline preload="auto" aria-label="Cinematic Kaaram and Co. pickle-making film"><source src="/kaaram-pickle-film.mp4" type="video/mp4"></video><div class="hero-content"><div class="eyebrow">A taste worth remembering</div><h1>Bold by nature.<br><em>Made with</em><br>tradition.</h1><p>Slow-crafted Indian non-vegetarian pickles, layered with hand-picked spices, rich flavour and a little bit of fire.</p><div class="actions"><a class="btn" href="#products">Explore the collection</a><a class="btn outline" href="#story">Discover our story</a></div></div><div class="scroll">Scroll to savour ↓</div><div class="hero-note">Small batch · Big flavour · Made with care</div></section>
 <section class="intro" id="story"><div><div class="eyebrow">Rooted in flavour</div><h2>Some recipes<br>are worth keeping.</h2><div class="intro-mark">A little fire. A lot of heritage.</div></div><div><p>Inspired by the generous kitchens of South India, KAARAM & CO. celebrates the art of a really good pickle. Every jar brings together bold spices, carefully prepared ingredients and the kind of flavour that turns an everyday meal into something special.</p><p>From a comforting spoonful with curd rice to the centrepiece of a festive spread, these are flavours made to be shared.</p></div></section>
@@ -34,15 +34,6 @@
 <div class="toast" id="toast" role="status">Thanks for your interest — product launch details coming soon.</div>
 <script>
 let count=0;const toast=document.getElementById('toast');let toastTimer;document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}));
-/* First-page hero film: autoplay muted; sound effects are opt-in. */
-const film=document.getElementById('pickleFilm');
-const soundBtn=document.getElementById('soundBtn');
-soundBtn.textContent='♫ SOUND OFF';
-soundBtn.setAttribute('aria-label','Toggle original video sound effects');
-soundBtn.addEventListener('click',()=>{
-  film.muted=!film.muted;
-  soundBtn.textContent=film.muted?'♫ SOUND OFF':'♫ SOUND ON';
-  if(!film.muted){film.play().catch(()=>{film.muted=true;soundBtn.textContent='♫ SOUND OFF'})}
-});
+/* Homepage hero film plays silently for reliable autoplay. */
 </script>
 </body></html>
